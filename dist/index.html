@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive map and beginner-friendly guide to a code project.">
+  <title>Project Atlas — Understand the code behind the work</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Project Atlas home"><span class="brand-mark">✳</span> Project Atlas</a>
+    <span class="top-note">A clearer way into unfamiliar code</span>
+    <a class="top-link" href="#workspace">Open workspace</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">CODE, EXPLAINED FROM START TO FINISH</p>
+        <h1>Find your way through <em>any project.</em></h1>
+        <p class="hero-description">Turn a folder of code into a map you can explore. See what each file does, how files connect, and where to start reading.</p>
+        <div class="hero-actions"><a class="button primary" href="#workspace">Explore a project</a><button class="button secondary" id="load-demo">Try sample project</button></div>
+        <p class="hero-footnote">Your uploaded files stay in this browser. Public GitHub repositories are fetched directly from GitHub.</p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-label">A project, made readable</div>
+        <svg viewBox="0 0 540 380" role="img"><path d="M103 182 C170 182 159 84 237 84 M103 182 C167 182 172 270 255 270 M304 84 C368 84 348 177 426 177 M320 270 C377 270 368 177 426 177" fill="none" stroke="#9bcbff" stroke-width="2" stroke-dasharray="5 6"/><rect x="30" y="150" width="145" height="65" rx="13" fill="#253657" stroke="#6e8bae"/><rect x="202" y="49" width="145" height="65" rx="13" fill="#253657" stroke="#6e8bae"/><rect x="202" y="237" width="145" height="65" rx="13" fill="#253657" stroke="#6e8bae"/><rect x="393" y="145" width="120" height="65" rx="13" fill="#b7ebbc"/><text x="51" y="190" fill="white">app.js</text><text x="223" y="89" fill="white">api.js</text><text x="223" y="277" fill="white">view.js</text><text x="411" y="185" fill="#173421">Output</text></svg>
+        <div class="visual-bottom"><span><i class="dot blue"></i> Files</span><span><i class="dot green"></i> What users see</span><span><i class="dot line"></i> Connections</span></div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace">
+      <div class="section-heading"><div><p class="eyebrow">YOUR WORKSPACE</p><h2>Explore the project</h2></div><p>Start with a folder, a public GitHub link, or the sample project.</p></div>
+      <div class="input-panel">
+        <label class="upload-box" for="folder-input"><span class="upload-icon">▣</span><strong>Choose a project folder</strong><small>Reads code files in your browser</small><span class="upload-cta">Browse files</span></label>
+        <input id="folder-input" type="file" webkitdirectory directory multiple hidden>
+        <div class="input-divider">or</div>
+        <form id="github-form" class="github-box"><label for="github-url">Public GitHub repository</label><div class="github-control"><input id="github-url" type="url" placeholder="https://github.com/owner/repository" autocomplete="url"><button type="submit">Analyze</button></div><small>Up to 80 code files from the default branch</small></form>
+      </div>
+      <p class="status" id="status" role="status">Load a project to see its map.</p>
+
+      <div class="results" id="results" hidden>
+        <div class="project-strip"><div><span class="pill">PROJECT OVERVIEW</span><h3 id="project-title"></h3><p id="project-description"></p></div><div class="stats"><div><strong id="file-count">0</strong><span>files</span></div><div><strong id="connection-count">0</strong><span>connections</span></div><div><strong id="test-count">0</strong><span>test files</span></div></div></div>
+        <div class="map-layout">
+          <aside class="file-sidebar"><div class="panel-title"><h3>Files</h3><span id="shown-count"></span></div><input id="file-search" type="search" placeholder="Search files" aria-label="Search files"><div id="file-list" class="file-list"></div></aside>
+          <section class="map-panel" aria-label="Project dependency map"><div class="panel-title"><div><h3>Connection map</h3><p>Choose a file to see its direct connections.</p></div><span class="map-legend"><i class="dot blue"></i> File <i class="dot green"></i> Selected</span></div><div class="map-scroll"><svg id="graph" role="img" aria-label="Project file connection graph"></svg></div></section>
+          <aside class="detail-panel" id="details"><span class="pill">SELECTED FILE</span><h3 id="detail-name">Choose a file</h3><p id="detail-role">Select a node or file from the list.</p><div class="detail-group"><strong>Connects to</strong><div id="detail-outgoing" class="connection-list"></div></div><div class="detail-group"><strong>Used by</strong><div id="detail-incoming" class="connection-list"></div></div></aside>
+        </div>
+
+        <section class="walkthrough content-section"><div class="section-heading"><div><p class="eyebrow">FOLLOW THE FLOW</p><h2>How this project fits together</h2></div><p>A suggested reading path through the project.</p></div><div id="flow-steps" class="steps"></div></section>
+        <section class="insights content-section"><div class="section-heading"><div><p class="eyebrow">CHECK THE CODE</p><h2>Tests and possible issues</h2></div><p>Findings from the files loaded into your browser.</p></div><div class="insight-grid"><div class="insight-card"><div class="insight-heading"><span class="insight-icon">✓</span><h3>Tests found</h3></div><p class="muted">Test files are identified by name. Running them needs a project-specific runtime.</p><div id="tests-list"></div></div><div class="insight-card"><div class="insight-heading"><span class="insight-icon warning">!</span><h3>Things to review</h3></div><p class="muted">Simple code checks highlight possible problems. Review the code before treating them as bugs.</p><div id="issues-list"></div></div></div></section>
+        <section class="feature-section content-section"><div><p class="eyebrow">PLAN A CHANGE</p><h2>Where would a new feature go?</h2><p>Describe a feature and get a starting set of files to inspect.</p><form id="feature-form" class="feature-form"><input id="feature-input" placeholder="Example: add a search box" aria-label="Feature to add"><button type="submit">Find starting files</button></form></div><div id="feature-result" class="feature-result">Your suggestion will appear here.</div></section>
+      </div>
+    </section>
+  </main>
+  <footer><span class="brand"><span class="brand-mark">✳</span> Project Atlas</span><span>Understand the code behind the work.</span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
