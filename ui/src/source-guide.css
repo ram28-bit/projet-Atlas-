@@ -1,0 +1,24 @@
+.source-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:15px 0}
+.source-intro p{margin:0;font-size:13px}
+.source-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.source-legend span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:5px;background:var(--legend-color)}
+.legend-connection{--legend-color:var(--map-front)}
+.legend-logic{--legend-color:var(--map-back)}
+.legend-issue{--legend-color:var(--fail-text)}
+.source-guide{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(210px,1fr);gap:14px;align-items:start}
+.source-lines{max-height:520px;overflow:auto;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:8px 0;font:12px/1.6 var(--mono)}
+.source-line{display:grid;grid-template-columns:40px minmax(0,1fr) 64px;gap:8px;align-items:start;width:100%;min-height:23px;padding:1px 9px;border-left:3px solid transparent;text-align:left;color:var(--ink)}
+button.source-line:hover{color:var(--ink);background:var(--wash)}
+.source-line code{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+.source-number{text-align:right;color:var(--muted);user-select:none}
+.source-line.is-connection{border-left-color:var(--map-front);background:color-mix(in srgb,var(--map-front) 12%,transparent)}
+.source-line.is-logic{border-left-color:var(--map-back);background:color-mix(in srgb,var(--map-back) 10%,transparent)}
+.source-line.is-issue{border-left-color:var(--fail-text);background:color-mix(in srgb,var(--fail-text) 14%,transparent)}
+.source-line.selected{outline:2px solid var(--action);outline-offset:-2px}
+.source-tag{font:10px/1.6 var(--font);color:var(--muted);text-align:right}
+.source-explanation{position:sticky;top:10px;border:1px solid var(--line);background:var(--paper);border-radius:11px;padding:16px}
+.source-explanation small{font:11px var(--mono);color:var(--action)}
+.source-explanation h4{margin:7px 0;font-size:17px}
+.source-explanation p{font-size:13px;line-height:1.55;margin:7px 0 12px}
+.source-explanation button{display:flex;align-items:center;gap:6px;color:var(--action);font-size:13px;text-align:left;padding:6px 0}
+@media(max-width:720px){.source-guide{grid-template-columns:1fr}.source-explanation{position:static;order:-1}.source-lines{max-height:400px}.source-line{grid-template-columns:30px minmax(0,1fr) 48px;gap:5px;padding-right:5px}}

@@ -1,0 +1,163 @@
+[
+  {
+    "id": "todo",
+    "name": "todo-app",
+    "title": "To-do app",
+    "stack": "React · Express · MongoDB",
+    "type": "Full stack",
+    "desc": "Follow a task from a click to the database.",
+    "output": "A new task appears in the list and is saved in MongoDB.",
+    "files": [
+      {
+        "path": "src/App.jsx",
+        "text": "import React, { useState } from 'react';\nimport { addTodo } from './api.js';\n\nexport default function App() {\n  const [title, setTitle] = useState('');\n  const [tasks, setTasks] = useState([]);\n  async function submit(event) {\n    event.preventDefault();\n    const task = await addTodo(title);\n    setTasks([...tasks, task]);\n  }\n  return <form onSubmit={submit}>\n    <input value={title} onChange={e => setTitle(e.target.value)} />\n    <button>Add</button>{tasks.map(t => <p key={t._id}>{t.title}</p>)}\n  </form>;\n}"
+      },
+      {
+        "path": "src/api.js",
+        "text": "export async function addTodo(title) {\n  const result = await fetch('/todos', {\n    method: 'POST', headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify({ title })\n  });\n  if (!result.ok) throw Error('Could not save this task');\n  return result.json();\n}"
+      },
+      {
+        "path": "server/index.js",
+        "text": "import express from 'express';\nimport mongoose from 'mongoose';\nimport routes from './routes/todos.js';\nexport const app = express();\napp.use(express.json());\napp.use(routes);\nexport async function main(uri) {\n  await mongoose.connect(uri);\n  app.listen(3000);\n}"
+      },
+      {
+        "path": "server/routes/todos.js",
+        "text": "import express from 'express';\nimport Todo from '../models/Todo.js';\n\nconst router = express.Router();\n\nrouter.get('/todos', async (_req, res) => {\n  const tasks = await Todo.find({});\n  res.json(tasks);\n});\n\nrouter.delete('/todos/:id', async (req, res) => {\n  const task = await Todo.findByIdAndDelete(req.params.id);\n  if (!task) return res.sendStatus(404);\n  res.sendStatus(204);\n});\n\nrouter.patch('/todos/:id', async (req, res) => {\n  const update = { complete: Boolean(req.body.complete) };\n  const task = await Todo.findByIdAndUpdate(\n    req.params.id, update, { new: true }\n  );\n  if (!task) return res.sendStatus(404);\n  res.json(task);\n});\n\nrouter.post('/todos', async (req, res) => {\n  const task = await Todo.create({ title: req.body.title });\n  res.status(201).json(task);\n});\n\nexport default router;"
+      },
+      {
+        "path": "server/models/Todo.js",
+        "text": "import mongoose from 'mongoose';\nconst schema = new mongoose.Schema({\n  title: String,\n  complete: { type: Boolean, default: false }\n});\nexport default mongoose.model('Todo', schema);"
+      },
+      {
+        "path": "tests/todos.test.js",
+        "text": "import request from 'supertest';\nimport { app } from '../server/index.js';\ntest('rejects an empty title', async () => {\n  const response = await request(app).post('/todos').send({title: ''});\n  expect(response.status).toBe(400);\n});"
+      }
+    ],
+    "flow": [
+      "src/App.jsx",
+      "src/api.js",
+      "server/routes/todos.js",
+      "server/models/Todo.js"
+    ],
+    "steps": [
+      "Click Add to submit a task title.",
+      "Send the title to POST /todos.",
+      "Create a task from the request.",
+      "Store the task in MongoDB."
+    ],
+    "tests": [
+      {
+        "name": "POST /todos with an empty title",
+        "file": "tests/todos.test.js",
+        "status": "Failed",
+        "expected": "400",
+        "got": "201",
+        "reason": "The route saves an empty title and reports success."
+      }
+    ],
+    "findings": [
+      {
+        "file": "server/routes/todos.js",
+        "line": 27,
+        "issue": "Empty tasks get saved",
+        "reason": "The route writes the task before checking its title. A blank row can appear in the list.",
+        "fix": "Trim the title and return 400 when it is empty.",
+        "before": "const task = await Todo.create({ title: req.body.title });",
+        "after": "const title = req.body.title?.trim();\nif (!title) return res.sendStatus(400);\nconst task = await Todo.create({ title });",
+        "proof": "Proven by a failing test",
+        "severity": "High"
+      }
+    ],
+    "plan": "Reject empty tasks",
+    "task": "Add the title check in the route. Try an empty title and one that contains only spaces."
+  },
+  {
+    "id": "weather",
+    "name": "weather-station",
+    "title": "Weather station",
+    "stack": "Python · Pytest",
+    "type": "Data pipeline",
+    "desc": "Trace a reading from Fahrenheit to Celsius.",
+    "output": "The station returns the average temperature in Celsius.",
+    "files": [
+      {
+        "path": "weather/main.py",
+        "text": "from weather.station import summarize\n\ndef main(readings):\n    return summarize(readings)\n"
+      },
+      {
+        "path": "weather/station.py",
+        "text": "from weather.units import celsius\n\ndef summarize(readings):\n    values = [celsius(item) for item in readings]\n    return sum(values) / len(values) if values else None"
+      },
+      {
+        "path": "weather/units.py",
+        "text": "def celsius(fahrenheit):\n    return (fahrenheit - 32) * 5 / 9"
+      },
+      {
+        "path": "tests/test_station.py",
+        "text": "from weather.station import summarize\n\ndef test_freezing():\n    assert summarize([32]) == 0\n\ndef test_empty():\n    assert summarize([]) is None"
+      }
+    ],
+    "flow": [
+      "weather/main.py",
+      "weather/station.py",
+      "weather/units.py"
+    ],
+    "steps": [
+      "Receive a batch of readings.",
+      "Average the converted temperatures.",
+      "Convert each reading to Celsius."
+    ],
+    "tests": [
+      {
+        "name": "test_freezing",
+        "file": "tests/test_station.py",
+        "status": "Passed"
+      },
+      {
+        "name": "test_empty",
+        "file": "tests/test_station.py",
+        "status": "Passed"
+      }
+    ],
+    "findings": [],
+    "plan": "Reduce memory use",
+    "task": "Replace the temporary list with a running total. Check the result for 32°F and for an empty batch."
+  },
+  {
+    "id": "path",
+    "name": "pathfinder",
+    "title": "Pathfinder",
+    "stack": "TypeScript · Graphs",
+    "type": "Algorithm",
+    "desc": "See how a search finds the shortest route.",
+    "output": "The search returns the fewest hops between two places.",
+    "files": [
+      {
+        "path": "src/main.ts",
+        "text": "import { shortestPath } from './search';\nexport function route(graph: Map<string, string[]>, start: string, end: string) {\n  return shortestPath(graph, start, end);\n}"
+      },
+      {
+        "path": "src/search.ts",
+        "text": "import { neighbors } from './graph';\nexport function shortestPath(graph: Map<string, string[]>, start: string, end: string) {\n  const queue = [start];\n  const distance = new Map([[start, 0]]);\n  while (queue.length) {\n    const current = queue.shift()!;\n    if (current === end) return distance.get(current);\n    for (const next of neighbors(graph, current)) {\n      if (distance.has(next)) continue;\n      distance.set(next, distance.get(current)! + 1);\n      queue.push(next);\n    }\n  }\n  return null;\n}"
+      },
+      {
+        "path": "src/graph.ts",
+        "text": "export function neighbors(graph: Map<string, string[]>, vertex: string) {\n  return graph.get(vertex) ?? [];\n}"
+      }
+    ],
+    "flow": [
+      "src/main.ts",
+      "src/search.ts",
+      "src/graph.ts"
+    ],
+    "steps": [
+      "Choose a start and a destination.",
+      "Explore the closest unvisited places first.",
+      "Look up each place’s neighbors."
+    ],
+    "tests": [],
+    "findings": [],
+    "plan": "Speed up the queue",
+    "task": "Replace shift() with a read index. Check that the distance stays the same on a graph with a cycle."
+  }
+]

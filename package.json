@@ -1,0 +1,39 @@
+{
+  "name": "project-atlas",
+  "version": "1.0.0",
+  "description": "Explore source code through interactive dependency maps, guided file connections, local analysis, and isolated test runs.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test.cjs",
+    "start": "node server.cjs",
+    "build": "tsc -p ui && vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@xyflow/react": "^13.0.3",
+    "elkjs": "^0.12.2",
+    "fflate": "^0.8.3",
+    "framer-motion": "^14.14.0",
+    "lucide-react": "^1.87.0",
+    "monaco-editor": "^0.58.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "tree-sitter": "^0.21.1",
+    "tree-sitter-javascript": "^0.23.1",
+    "tree-sitter-typescript": "^0.23.2",
+    "typescript": "^5.9.3",
+    "typescript-language-server": "^5.1.3",
+    "vite": "^8.4.1",
+    "vscode-jsonrpc": "^8.2.1"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+  --base: #EDE8F5;
+  --paper: #FAF8FD;
+  --ink: #24325F;
+  --muted: #4F5F87;
+  --line: #ADBBDA;
+  --soft: #E3E5F1;
+  --dots: #ADBBDA;
+  --accent: #7091E6;
+  --action: #3D52A0;
+  --action-hover: #304282;
+  --action-text: #FAF8FD;
+  --wash: #DDE3F3;
+  --atlas: #8697C4;
+  --map-front: #3D52A0;
+  --map-back: #7091E6;
+  --map-support: #8697C4;
+  --map-surface: #E7E5F2;
+  --hero: #EDE8F5;
+  --green: #51743d;
+  --amber: #986c1c;
+  --red: #a94a36;
+  --pass-text: #42632e;
+  --warn-text: #785519;
+  --fail-text: #903c2d;
+  --font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Consolas, monospace;
+  --t-xs: 12px; --t-sm: 14px; --t-base: 16px; --t-mid: 20px;
+  --t-lg: 28px; --t-xl: 40px; --t-hero: 64px;
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px; --s8: 64px;
+  --card-radius: 18px; --control-radius: 11px;
+  --shadow: 0 12px 32px -18px #171d362b, 0 1px 3px #171d3610;
+  --ease: cubic-bezier(.22, .83, .33, 1); --motion: 300ms; --top: 65px;
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --base: #171D36;
+  --paper: #232D50;
+  --ink: #EDE8F5;
+  --muted: #ADBBDA;
+  --line: #4D5C87;
+  --soft: #1C2543;
+  --dots: #45547E;
+  --accent: #7091E6;
+  --action: #ADBBDA;
+  --action-hover: #EDE8F5;
+  --action-text: #171D36;
+  --wash: #344573;
+  --atlas: #8697C4;
+  --map-front: #7091E6;
+  --map-back: #ADBBDA;
+  --map-support: #8697C4;
+  --map-surface: #1B2340;
+  --hero: #171D36;
+  --green: #a8c78c;
+  --amber: #d8b777;
+  --red: #e7a08a;
+  --pass-text: #bcd5a4;
+  --warn-text: #ebcd93;
+  --fail-text: #f3b39f;
+  --shadow: 0 12px 32px -16px #222a;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+:root { accent-color: var(--action); }
+::selection { color: var(--action-text); background: var(--action); }
+a { color: var(--action); }
