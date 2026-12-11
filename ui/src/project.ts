@@ -1,6 +1,7 @@
 import samples from './samples.json';
 import {basename,category,imports,isCode,isTest,MAX_BYTES,MAX_FILES,resolveImport,role} from './source.js';
 export {samples,basename,category,isTest,role};
+export const localToolsAvailable = import.meta.env.VITE_ATLAS_HOSTED !== 'true';
 export type FileDoc = {path:string;text:string};
 export type Edge = {from:string;to:string;label:string;line?:number;toLine?:number};
 export type Finding = {file:string;line?:number;issue:string;reason:string;fix:string;before?:string;after?:string;proof?:string;severity?:string;target?:string};

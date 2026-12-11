@@ -1,6 +1,6 @@
 import React,{useRef,useState} from 'react';
 import {ArrowRight,ChevronRight,FolderOpen,File,Route,CloudSun,ListTodo,Link2} from 'lucide-react';
-import {samples} from './project';
+import {samples,localToolsAvailable} from './project';
 export function AtlasMark(){return <svg viewBox="0 0 38 38" width="36" height="36" aria-hidden="true"><rect width="38" height="38" rx="10" fill="var(--action)"/><g stroke="var(--action-text)" strokeWidth="1.8" strokeLinejoin="round" fill="none"><path d="m7 11 8-3 8 4 8-3v18l-8 3-8-4-8 3z"/><path d="M15 8v18m8-14v18" opacity=".65"/><path d="m10 22 6-7 6 6 6-6" strokeWidth="2"/><circle cx="28" cy="15" r="1.7" fill="var(--action-text)"/></g></svg>}
 export function Landing({openSample,openLink,openFiles,drop,error}:{openSample:Function;openLink:Function;openFiles:Function;drop:Function;error:string}){
  const folder=useRef<HTMLInputElement>(null),file=useRef<HTMLInputElement>(null);const [link,setLink]=useState(''),[drag,setDrag]=useState(false);
@@ -14,6 +14,7 @@ export function Landing({openSample,openLink,openFiles,drop,error}:{openSample:F
  </div>
  <input hidden ref={folder} type="file" multiple {...{webkitdirectory:''}} onChange={e=>{openFiles([...e.target.files!]);e.target.value=''}}/><input hidden ref={file} type="file" multiple onChange={e=>{openFiles([...e.target.files!]);e.target.value=''}}/>
  </div>{error&&<p role="alert" className="danger">{error}</p>}</div></section>
+ {!localToolsAvailable&&<p className="journey-hint" style={{marginTop:18}}>Maps and source navigation run here. For verified call graphs, source checks, and test execution, <a href="https://github.com/ram28-bit/projet-Atlas-#quick-start">run Atlas locally</a>.</p>}
  <section className="sample-area" aria-labelledby="sample-title">
    <h2 id="sample-title">Sample projects</h2>
    <div className="project-list">{samples.map((sample,index)=>{

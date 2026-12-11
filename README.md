@@ -22,6 +22,10 @@ Project Atlas brings those questions into a single page. It is designed for stud
 
 The current application runs locally. Its main workflow uses deterministic analysis and source patterns, with optional local model narration for verified graph facts.
 
+## Hosted explorer
+
+The hosted build supports file imports, dependency maps, source navigation, and feature starting point suggestions. Build it with VITE_ATLAS_HOSTED=true npm run build to show hosting limits and skip local API calls. Verified call graphs, Python source checks, and Docker test execution require the local server described below.
+
 ## Quick start
 
 ### Requirements

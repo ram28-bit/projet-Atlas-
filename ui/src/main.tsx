@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {LoaderCircle,Moon,Sun} from 'lucide-react';
-import {api,fromDrop,fromGit,fromZip,isTest,localFiles,makeProject,Project,samples} from './project';
+import {api,fromDrop,fromGit,fromZip,isTest,localToolsAvailable,localFiles,makeProject,Project,samples} from './project';
 import {AtlasMark,Landing} from './landing';
 import Story from './story';
 import './tokens.css';
@@ -19,12 +19,13 @@ function App(){
   try{
    const input=await get(progress);if(run.current!==id)return;progress('Building the map from '+input.files.length+' files…');setPhase(1);await paint();
    const project=makeProject(input,sample);
-   {progress('Checking source and discovering tests…');setPhase(2);await paint();
+   if(localToolsAvailable){progress('Checking source and discovering tests…');setPhase(2);await paint();
     try{const report=await api('inspect',project.files);project.issues=sample?[...project.issues,...report.issues.filter(issue=>!project.issues.some(f=>f.file===issue.file&&f.issue===issue.issue))]:report.issues;
      const seen=new Set();const degree=f=>project.edges.filter(e=>e.from===f||e.to===f).length;project.algorithms=report.algorithms.filter(a=>!isTest(a.file)).sort((a,b)=>degree(b.file)-degree(a.file)).filter(a=>!seen.has(a.file)&&seen.add(a.file)).slice(0,5);
      if(!project.files.some(f=>f.path.endsWith('.py')))project.scanNote='Issue pattern checks cover Python source. JavaScript and TypeScript connections and complexity estimates are available when recognized.';
     }catch(e){project.scanNote='Partial results. '+e.message}
    }
+   if(!localToolsAvailable)project.scanNote='Hosted explorer. File maps and source navigation run in your browser. Run Atlas locally for verified call graphs, source checks, and test execution.';
    if(id!==run.current)return;setP(project);setScan('');window.scrollTo(0,0);
   }catch(e){if(id===run.current){setError(e.message||'The scan could not finish. Choose a folder and try again.');setScan('')}}
  }
